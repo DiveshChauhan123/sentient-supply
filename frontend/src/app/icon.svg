@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0072FF" />
+      <stop offset="100%" stop-color="#00F5D4" />
+    </linearGradient>
+  </defs>
+  <!-- Futuristic Shield -->
+  <path d="M16 2 L28 6 V16 C28 23 23 28 16 30 C9 28 4 23 4 16 V6 Z" fill="url(#grad)" />
+  <!-- Inner dark shield to create border effect -->
+  <path d="M16 4 L26 7.5 V15.5 C26 21.5 21.8 26 16 28 C10.2 26 6 21.5 6 15.5 V7.5 Z" fill="#0B0F19" />
+  <!-- Center symbol: Glowing core -->
+  <circle cx="16" cy="15" r="4" fill="#00F5D4" />
+  <!-- Blockchain connector links -->
+  <path d="M16 11 V7 M16 19 V23 M12 15 H8 M20 15 H24" stroke="#0072FF" stroke-width="2" stroke-linecap="round" />
+</svg>

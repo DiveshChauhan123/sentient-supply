@@ -1,0 +1,43 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  walletAddress String     @id
+  role          String     // 'importer', 'carrier', 'lender'
+  createdAt     DateTime   @default(now())
+  shipmentsImp  Shipment[] @relation("ImporterShipments")
+  shipmentsCarr Shipment[] @relation("CarrierShipments")
+}
+
+model Shipment {
+  shipmentId            String         @id @default(uuid())
+  importerAddress       String
+  carrierAddress        String
+  escrowContractAddress String?
+  nftTokenId            String?
+  status                String         // 'created', 'transit', 'completed', 'breached'
+  rules                 Json           // Rules structure (e.g. max temperature, waypoints)
+  createdAt             DateTime       @default(now())
+  importer              User           @relation("ImporterShipments", fields: [importerAddress], references: [walletAddress])
+  carrier               User           @relation("CarrierShipments", fields: [carrierAddress], references: [walletAddress])
+  telemetryLogs         TelemetryLog[]
+}
+
+model TelemetryLog {
+  id            Int      @id @default(autoincrement())
+  shipmentId    String
+  timestamp     DateTime @default(now())
+  latitude      Float
+  longitude     Float
+  temperature   Float
+  humidity      Float
+  agentDecision String?
+  txHash        String?
+  shipment      Shipment @relation(fields: [shipmentId], references: [shipmentId])
+}
