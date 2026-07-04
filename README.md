@@ -68,3 +68,7 @@ python run_demo_simulation.py
 
 ---
 *Created for the Casper Agentic Buildathon 2026.*
+
+## License & Copyright
+
+Copyright © 2026 Divesh Singh Chauhan. All rights reserved.
