@@ -1,5 +1,5 @@
 use odra::prelude::*;
-use odra::Address;
+use odra::{Address, Var, Mapping};
 
 #[odra::module]
 pub struct CargoNFT {
@@ -17,13 +17,13 @@ impl CargoNFT {
     pub fn init(&mut self, name: String, symbol: String) {
         self.name.set(name);
         self.symbol.set(symbol);
-        self.owner.set(odra::contract_env::caller());
+        self.owner.set(self.env().caller());
         self.total_supply.set(0);
     }
 
     /// Mints a new Cargo Invoice NFT representing a completed/breached shipment
     pub fn mint(&mut self, to: Address, metadata_ipfs: String) -> u64 {
-        let caller = odra::contract_env::caller();
+        let caller = self.env().caller();
         // For security, only the contract owner or delegated authority can mint invoices
         assert_eq!(caller, self.owner.get().unwrap(), "Only owner can mint");
 

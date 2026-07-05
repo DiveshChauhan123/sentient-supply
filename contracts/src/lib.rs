@@ -1,9 +1,11 @@
+#![no_std]
+
 pub mod cargo_nft;
 pub mod tests;
 
 use odra::prelude::*;
-use odra::Address;
-use odra::types::U512;
+use odra::{Address, Var};
+use odra::casper_types::U512;
 
 /// Status of the Cargo shipment
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -67,10 +69,10 @@ impl CargoEscrow {
 
     /// Importer deposits the cargo price into the escrow contract
     pub fn deposit_escrow(&mut self) {
-        let caller = odra::contract_env::caller();
+        let caller = self.env().caller();
         assert_eq!(caller, self.importer.get().unwrap(), "Only importer can deposit escrow");
         
-        let attached_value = odra::contract_env::attached_value();
+        let attached_value = self.env().attached_value();
         assert_eq!(
             attached_value,
             self.escrow_amount.get().unwrap(),
@@ -83,10 +85,10 @@ impl CargoEscrow {
 
     /// Carrier deposits safety collateral into the contract
     pub fn deposit_collateral(&mut self) {
-        let caller = odra::contract_env::caller();
+        let caller = self.env().caller();
         assert_eq!(caller, self.carrier.get().unwrap(), "Only carrier can deposit collateral");
 
-        let attached_value = odra::contract_env::attached_value();
+        let attached_value = self.env().attached_value();
         assert_eq!(
             attached_value,
             self.collateral_amount.get().unwrap(),
@@ -99,7 +101,7 @@ impl CargoEscrow {
 
     /// Evaluated by the Cargo Agent when a milestone checkpoint is successfully verified
     pub fn verify_milestone(&mut self, milestone_id: u32) {
-        let caller = odra::contract_env::caller();
+        let caller = self.env().caller();
         assert_eq!(caller, self.agent.get().unwrap(), "Only delegated Cargo Agent can verify milestones");
         assert_eq!(self.status.get().unwrap(), ShipmentStatus::Transit as u8, "Shipment is not in transit");
 
@@ -117,7 +119,7 @@ impl CargoEscrow {
 
     /// Triggered by the Cargo Agent if environmental compliance is violated (e.g. cold chain breach)
     pub fn flag_breach(&mut self, reason: String) {
-        let caller = odra::contract_env::caller();
+        let caller = self.env().caller();
         assert_eq!(caller, self.agent.get().unwrap(), "Only delegated Cargo Agent can flag breaches");
         assert_eq!(self.status.get().unwrap(), ShipmentStatus::Transit as u8, "Shipment is not in transit");
 
@@ -138,7 +140,7 @@ impl CargoEscrow {
         let total_payout = self.escrow_amount.get().unwrap() + self.collateral_amount.get().unwrap();
         
         // Transfer all contract funds to the carrier
-        odra::contract_env::transfer_tokens(&carrier, &total_payout);
+        self.env().transfer_tokens(&carrier, &total_payout);
     }
 
     // Payout logic on breach: Slash carrier collateral, refund importer
@@ -155,8 +157,8 @@ impl CargoEscrow {
         let return_to_carrier = collateral - slash_amount;
 
         // Execute transfers
-        odra::contract_env::transfer_tokens(&importer, &refund_to_importer);
-        odra::contract_env::transfer_tokens(&carrier, &return_to_carrier);
+        self.env().transfer_tokens(&importer, &refund_to_importer);
+        self.env().transfer_tokens(&carrier, &return_to_carrier);
     }
 
     // Read-only getters

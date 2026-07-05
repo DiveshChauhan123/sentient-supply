@@ -8,7 +8,7 @@ path = "src/lib.rs"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-odra = { git = "https://github.com/odradev/odra", tag = "0.9.0" }
+odra = { path = "odra/odra" }
 
 [profile.release]
 codegen-units = 1
