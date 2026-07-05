@@ -1,3 +1,8 @@
 [target.x86_64-pc-windows-gnu]
 linker = "rust-lld"
 ar = "rust-ar"
+
+[target.wasm32-unknown-unknown]
+rustflags = [
+    "-C", "link-args=--allow-undefined"
+]

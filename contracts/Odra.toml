@@ -1,0 +1,5 @@
+[[contracts]]
+fqn = "sentient_supply_contracts::CargoEscrow"
+
+[[contracts]]
+fqn = "sentient_supply_contracts::cargo_nft::CargoNFT"
