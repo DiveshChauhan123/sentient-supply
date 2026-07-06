@@ -4,5 +4,6 @@ ar = "rust-ar"
 
 [target.wasm32-unknown-unknown]
 rustflags = [
-    "-C", "link-args=--allow-undefined"
+    "-C", "link-args=--allow-undefined",
+    "-C", "target-feature=-bulk-memory,-sign-ext"
 ]

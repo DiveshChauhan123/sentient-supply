@@ -1,0 +1,21 @@
+{
+  "network": "casper-test",
+  "node_host": "135.181.182.154",
+  "deployer_public_key": "01...",
+  "cargo_nft": {
+    "deploy_hash": "",
+    "contract_hash": "",
+    "package_hash": "",
+    "package_hash_key_name": "cargo_nft_package_hash"
+  },
+  "cargo_escrow": {
+    "deploy_hash": "",
+    "contract_hash": "",
+    "package_hash": "",
+    "package_hash_key_name": "cargo_escrow_package_hash",
+    "escrow_amount": 10000,
+    "collateral_amount": 2000,
+    "total_milestones": 4,
+    "funded": false
+  }
+}
